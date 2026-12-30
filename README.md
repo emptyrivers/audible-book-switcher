@@ -2,6 +2,7 @@
 
 A small Chrome extension that adds a **My books** panel to the Audible web player, so you can switch books without going back to the library page.
 
+- **Listen now** buttons open the player in the same tab instead of a small pop-up window
 - **Continue listening**: recently opened books first, then others you've started
 - **Library**: every book, searchable by title or author
 - **Shortcuts**: `B` opens the panel, `Enter` plays the top search result, `Esc` closes it
@@ -15,6 +16,8 @@ A small Chrome extension that adds a **My books** panel to the Audible web playe
 After changing the code, click the reload icon on the extension's card, then reload the player.
 
 ## How it works
+
+`listen-now.js` runs on all of audible.com and redirects the pop-up that **Listen now** opens.
 
 `content.js` runs only on `https://www.audible.com/webplayer`. It reads the book list from the Audible library page using your existing sign-in, and switches books by loading `/webplayer?asin=<book ID>`. The book list and recent books are kept in the browser's local storage.
 
