@@ -86,7 +86,7 @@
     'button,input{font:inherit}',
     'button{color:inherit;background:none;border:0;cursor:pointer;text-align:left}',
     'button:focus-visible,input:focus-visible{outline:2px solid #f7991c;outline-offset:2px}',
-    '.panel{height:100%;overflow-y:auto;background:#111214;color:#f4f4f4;font-size:14px;border-left:1px solid #26282b;padding:0 20px 24px}',
+    '.panel{color-scheme:dark;height:100%;overflow-y:auto;background:#111214;color:#f4f4f4;font-size:14px;border-left:1px solid #26282b;padding:0 20px 24px}',
     '.top{position:sticky;top:0;z-index:1;background:#111214;padding:16px 0 12px}',
     'h1{font-size:20px;margin:0 0 10px}h2{font-size:15px;margin:18px 0 10px}',
     'input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #3d4045;background:#1c1e21;color:#fff;font-size:14px}',

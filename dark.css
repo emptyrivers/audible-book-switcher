@@ -1,0 +1,110 @@
+/* Dark player, in the same colours as the book list (see content.js).
+   Audible's components take their colours from --adbl-* variables. These are the
+   ones from its own unused dark theme, with the navy swapped for our greys. */
+html:root {
+  color-scheme: dark;
+  --csstools-color-scheme--light: ; /* empty means dark: used by the solid buttons */
+  background: #111214;
+
+  --adbl-primary-fill: #f4f4f4;
+  --adbl-secondary-fill: #d5d8dc;
+  --adbl-tertiary-fill: #a9adb3;
+  --adbl-quaternary-fill: #8b9097;
+  --adbl-inverse-fill: #111214;
+  --adbl-inverse-tertiary-fill: #3d4045;
+  --adbl-brand-fill: #f7991c;
+
+  --adbl-accent: #f7991c;
+  --adbl-accent-hover: #ffb04a;
+  --adbl-accent-pressed: #dd8510;
+  --adbl-on-accent: #111214;
+  --adbl-attention: #f47e7e;
+  --adbl-attention-hover: #ffbbbb;
+  --adbl-success: #78de7e;
+  --adbl-info: #a3d4ff;
+  --adbl-link: #a3d4ff;
+  --adbl-link-hover: #cde6fe;
+  --adbl-link-pressed: #5fb5ff;
+  --adbl-link-visited: #a3d4ff;
+  --adbl-link-disabled: #a3d4ff80;
+  --adbl-link-secondary: #a3d4ff;
+  --adbl-link-secondary-hover: #cde6fe;
+  --adbl-link-secondary-pressed: #5fb5ff;
+  --adbl-link-secondary-visited: #a3d4ff;
+  --adbl-link-secondary-disabled: #a3d4ff80;
+
+  --adbl-background: #111214;
+  --adbl-surface: #1c1e21;
+  --adbl-surface-hover: #26282b;
+  --adbl-surface-pressed: #1c1e21;
+  --adbl-surface-base: #26282b;
+  --adbl-surface-neutral: #26282b;
+  --adbl-surface-outline: #3d4045;
+  --adbl-surface-success: #012317;
+  --adbl-surface-attention: #260505;
+  --adbl-surface-caution: #2f2203;
+  --adbl-surface-info: #071b2c;
+  --adbl-foreground: #26282b;
+  --adbl-background-input: #1c1e21;
+  --adbl-background-input-disabled: #1c1e2180;
+  --adbl-background-highlight: #26282b;
+  --adbl-gradient-surface-start: #26282b;
+  --adbl-gradient-surface-end: #1c1e21;
+  --adbl-placeholder-background: #26282b;
+  --adbl-placeholder-foreground: #8b9097;
+  --adbl-scrim: #000000a6;
+
+  --adbl-border-default: #8b9097;
+  --adbl-border-disabled: #8b909780;
+  --adbl-border-selected: #f7991c;
+  --adbl-divider: #3d4045;
+  --adbl-divider-translucent: #ffffff26;
+  --adbl-product-cover-outline: #ffffff26;
+  --adbl-primary-overlay: #ffffff1a;
+  --adbl-secondary-overlay: #ffffff26;
+  --adbl-tertiary-overlay: #ffffff40;
+  --adbl-quaternary-overlay: #ffffff59;
+
+  --adbl-selected: #f7991c;
+  --adbl-selected-hover: #ffb04a;
+  --adbl-selected-pressed: #dd8510;
+  --adbl-solid: #f7991c;
+  --adbl-solid-hover: #ffb04a;
+  --adbl-solid-pressed: #dd8510;
+  --adbl-simple-hover: #26282b;
+  --adbl-simple-pressed: #3d4045;
+  --adbl-outline: #3d4045;
+  --adbl-outline-hover: #8b9097;
+  --adbl-outline-pressed: #8b9097;
+
+  --adbl-progress-bar: #f7991c;
+  --adbl-progress-bar-empty: #3d4045;
+  --adbl-text-progress-bar: #f7991c;
+  --adbl-text-progress-bar-empty: #3d4045;
+}
+
+html body { background: #111214 !important; }
+
+/* The rest has fixed colours in Audible's stylesheets. The ends of its class
+   names change with each release, so match on the readable part only. */
+#adbl-cloud-player-container,
+#adbl-cloud-player-container :is(
+  [class*="_caption_"], [class*="Time_"], [class*="_header_"],
+  [class*="_menuButton_"], [class*="_cancelButton_"], [class*="_radioButton_"],
+  [class*="_availableItemLabel_"], [class*="ToastOverlay_"]
+) { color: #f4f4f4; }
+
+#adbl-cloud-player-container :is([class*="_unavailableItemLabel_"], [class*="_loadingText_"]) { color: #a9adb3; }
+#adbl-cloud-player-container [class*="_currentItem_"] { color: #f7991c; }
+#adbl-cloud-player-container :is([class*="_menuButton_"], [class*="_cancelButton_"]):hover { background-color: #26282b; }
+#adbl-cloud-player-container :is([class*="_item_"], [class*="_radioButton_"]) { border-bottom-color: #3d4045; }
+#adbl-cloud-player-container [class*="_noteTextInput_"] { background: #111214; color: #f4f4f4; border-color: #3d4045; }
+#adbl-cloud-player-container [class*="_bufferingLoader_"] { border-color: #f7991c #3d4045 #3d4045; }
+
+/* The play icon has a fixed dark disc behind it, so its symbol must be light. */
+#adbl-cloud-player-container [class*="_buttonWrapper_"] adbl-icon-button { --adbl-inverse-fill: #f4f4f4; }
+
+/* Older pop-ups and alerts. */
+.bc-modal-content-box, [class*="bc-inline-alert-"] { background-color: #1c1e21 !important; }
+:is(.bc-modal, #adbl-cloud-player-container) :is(.bc-color-base, .bc-text, .bc-heading):not(.bc-color-error) { color: #f4f4f4 !important; }
+.bc-color-error { color: #f47e7e !important; }
