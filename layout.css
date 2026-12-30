@@ -1,0 +1,28 @@
+/* Player on the left, book list on the right. Loaded before the page draws. */
+html, body { overflow: hidden !important; }
+
+#adbl-cloud-player-container {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: max(420px, 36vw);
+  height: 100vh !important; /* Audible makes this about 1000 screens tall */
+  min-height: 0 !important;
+  overflow: hidden auto;
+  /* Keeps Audible's error messages inside the player's side. */
+  transform: translateZ(0);
+}
+
+#abs-host {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: max(420px, 36vw);
+}
+
+/* Too narrow for both side by side: list goes under the player. */
+@media (max-width: 719px) {
+  #adbl-cloud-player-container { width: 100%; height: 60vh !important; }
+  #abs-host { top: 60vh; left: 0; }
+}

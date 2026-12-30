@@ -77,56 +77,45 @@
     return node;
   }
 
+  // The host's position on the page is set in layout.css.
   const host = el('div', { id: 'abs-host' });
   const root = host.attachShadow({ mode: 'open' });
   root.append(el('style', { textContent: [
-    ':host{all:initial}',
-    '*{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}',
-    'button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}',
+    ':host{all:initial;font-family:"Segoe UI",system-ui,sans-serif}',
+    '*{box-sizing:border-box}',
+    'button,input{font:inherit}',
+    'button{color:inherit;background:none;border:0;cursor:pointer;text-align:left}',
     'button:focus-visible,input:focus-visible{outline:2px solid #f7991c;outline-offset:2px}',
-    '.open{position:fixed;top:10px;left:10px;z-index:2147483646;padding:7px 13px;border-radius:18px;background:#26282b;color:#fff;font-size:13px;font-weight:600}',
-    '.open:hover{background:#383b3f}',
-    '.panel{position:fixed;inset:0;z-index:2147483647;background:#111214;color:#f4f4f4;overflow-y:auto;font-size:14px}',
-    '.panel[hidden]{display:none}',
-    '.inner{max-width:560px;margin:0 auto;padding:0 16px 24px}',
-    '.top{position:sticky;top:0;z-index:1;background:#111214;padding:14px 0 12px}',
-    '.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}',
-    'h1{font-size:20px;margin:0}h2{font-size:15px;margin:18px 0 10px}',
-    '.close{padding:6px 10px;border-radius:8px;color:#c9ccd0}.close:hover{background:#26282b}',
+    '.panel{height:100%;overflow-y:auto;background:#111214;color:#f4f4f4;font-size:14px;border-left:1px solid #26282b;padding:0 20px 24px}',
+    '.top{position:sticky;top:0;z-index:1;background:#111214;padding:16px 0 12px}',
+    'h1{font-size:20px;margin:0 0 10px}h2{font-size:15px;margin:18px 0 10px}',
     'input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #3d4045;background:#1c1e21;color:#fff;font-size:14px}',
-    '.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}',
+    '.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}',
+    '.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 12px}',
     '.card{padding:0;min-width:0}.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}',
     '.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.card .name{font-size:12px;margin-top:6px}',
     '.sub{color:#a9adb3;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.meter{height:3px;background:#3d4045;border-radius:2px;margin-top:5px;overflow:hidden}.meter i{display:block;height:100%;background:#f7991c}',
-    '.row{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:8px}',
+    '.row{display:flex;gap:12px;align-items:center;min-width:0;padding:8px;border-radius:8px}',
     '.row:hover{background:#1f2124}.row img{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:none}',
     '.row div{min-width:0;flex:1}',
     '.now{color:#f7991c}',
     '.note{color:#a9adb3;font-size:13px;margin:12px 0 0}.note:empty{display:none}'
   ].join('\n') }));
 
-  const openBtn = el('button', { className: 'open', textContent: 'My books', title: 'Switch books (B)' });
-  const closeBtn = el('button', { className: 'close', textContent: 'Close' });
-  const search = el('input', { type: 'search', placeholder: 'Search title or author' });
+  const search = el('input', { type: 'search', placeholder: 'Search title or author', title: 'Press B to search' });
   search.setAttribute('aria-label', 'Search your books');
   const note = el('p', { className: 'note' });
   note.setAttribute('role', 'status');
   const list = el('div');
-  const panel = el('div', { className: 'panel', hidden: true }, [
-    el('div', { className: 'inner' }, [
-      el('div', { className: 'top' }, [
-        el('div', { className: 'bar' }, [el('h1', { textContent: 'My books' }), closeBtn]),
-        search,
-        note
-      ]),
-      list
-    ])
+  const panel = el('div', { className: 'panel' }, [
+    el('div', { className: 'top' }, [el('h1', { textContent: 'My books' }), search, note]),
+    list
   ]);
-  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('role', 'region');
   panel.setAttribute('aria-label', 'My books');
-  root.append(openBtn, panel);
+  root.append(panel);
   document.body.append(host);
 
   function cover(book) {
@@ -177,10 +166,10 @@
     const next = search.value.trim() ? [] : continueListening();
     if (next.length) {
       list.append(el('h2', { textContent: 'Continue listening' }),
-        el('div', { className: 'grid' }, next.map(b => bookButton(b, true))));
+        el('div', { className: 'cards' }, next.map(b => bookButton(b, true))));
     }
     list.append(el('h2', { textContent: (search.value.trim() ? 'Results' : 'Library') + ' (' + found.length + ')' }));
-    found.forEach(b => list.append(bookButton(b, false)));
+    list.append(el('div', { className: 'rows' }, found.map(b => bookButton(b, false))));
   }
 
   let loading = false;
@@ -196,26 +185,13 @@
     } catch (e) {
       note.textContent = cache.books.length
         ? 'Couldn\'t refresh your library, so this list may be out of date.'
-        : 'Couldn\'t load your library. Check that you\'re signed in to Audible, then reopen this panel.';
+        : 'Couldn\'t load your library. Check that you\'re signed in to Audible, then reload this page.';
     }
     loading = false;
   }
 
-  function open() {
-    panel.hidden = false;
-    search.value = '';
-    panel.scrollTop = 0;
-    render();
-    search.focus();
-    refresh();
-  }
-  function close() {
-    panel.hidden = true;
-    openBtn.focus();
-  }
-
   function switchTo(asin) {
-    if (asin === currentAsin) { close(); return; }
+    if (asin === currentAsin) return;
     // Pause first and wait briefly, so Audible can save your place in this book.
     document.querySelectorAll('audio').forEach(a => a.pause());
     note.textContent = 'Switching…';
@@ -223,19 +199,22 @@
   }
 
   // ---------- events ----------
-  openBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  search.addEventListener('input', render);
+  search.addEventListener('input', () => { render(); panel.scrollTop = 0; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 
   // Capture phase, so typing in the search box never reaches the player's own shortcuts.
   window.addEventListener('keydown', e => {
     const target = e.composedPath()[0];
-    if (!panel.hidden) {
+    if (e.composedPath().includes(host)) {
       e.stopPropagation();
-      // Typing anywhere in the panel searches, even if the player has taken focus.
-      if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.altKey && !e.metaKey) search.focus();
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      if (e.key === 'Enter' && target === search && search.value.trim()) {
+      if (target !== search) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        search.value = '';
+        render();
+        search.blur();
+      }
+      if (e.key === 'Enter' && search.value.trim()) {
         const first = matches()[0];
         if (first) switchTo(first.asin);
       }
@@ -245,7 +224,10 @@
     if (e.key.toLowerCase() === 'b' && !e.ctrlKey && !e.altKey && !e.metaKey && !typing) {
       e.preventDefault();
       e.stopPropagation();
-      open();
+      search.focus();
     }
   }, true);
+
+  render();
+  refresh();
 })();

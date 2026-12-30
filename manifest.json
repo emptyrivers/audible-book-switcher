@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Audible Book Switcher",
-  "version": "1.1.0",
-  "description": "Switch books inside the Audible web player, and open the player in the same tab instead of a pop-up.",
+  "version": "1.2.0",
+  "description": "Shows your book list beside the Audible web player, and opens the player in the same tab instead of a pop-up.",
   "content_scripts": [
     {
       "matches": ["https://www.audible.com/webplayer*"],
+      "css": ["layout.css"],
       "js": ["content.js"],
       "run_at": "document_idle"
     },
