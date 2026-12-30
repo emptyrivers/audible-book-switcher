@@ -1,0 +1,21 @@
+# Audible Book Switcher
+
+A small Chrome extension that adds a **My books** panel to the Audible web player, so you can switch books without going back to the library page.
+
+- **Continue listening**: recently opened books first, then others you've started
+- **Library**: every book, searchable by title or author
+- **Shortcuts**: `B` opens the panel, `Enter` plays the top search result, `Esc` closes it
+
+## Install
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose this folder.
+3. Open a book on Audible with **Listen now**.
+
+After changing the code, click the reload icon on the extension's card, then reload the player.
+
+## How it works
+
+`content.js` runs only on `https://www.audible.com/webplayer`. It reads the book list from the Audible library page using your existing sign-in, and switches books by loading `/webplayer?asin=<book ID>`. The book list and recent books are kept in the browser's local storage.
+
+It depends on the library page's HTML, so an Audible redesign can break it. Start with `parseRow` in `content.js` if books go missing. Only audible.com is supported, not the regional sites.
